@@ -1,3 +1,8 @@
+> **This repository has moved** to the [ports.m2](https://github.com/jlcampana/ports.m2) monorepo:
+> the game is now in [`games/fvipers`](https://github.com/jlcampana/ports.m2/tree/main/games/fvipers),
+> with its history, and its new releases are tagged `fvipers-v*` there. This repository is archived;
+> its releases stay available below.
+
 # Fighting Vipers Recomp
 
 **Fighting Vipers** (SEGA AM2, 1995, Model 2B CRX) as a native game for Linux and the Steam Deck.
