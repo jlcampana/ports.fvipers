@@ -29,3 +29,7 @@
   entries), a "?" drawn by m2portrait in char block 0x7f. The game's own data has a profile for
   Sonic ("SONIC & TAILS"). With free play the select runs in mode 3, not 5. Checked in m2run and the
   game; with the option off the game is unchanged (4,000 frames identical).
+- Widescreen at the select (reported by the user): its sides repeated bits of the grid. The engine
+  carried the tile layers on to the sides of every wide frame (right for a fight's panorama); the
+  select is a wide frame too (its 3D fighter's window is full width). `wide_2d` (src/extras.cpp): only
+  in fights (mode 9). v0.2.1.

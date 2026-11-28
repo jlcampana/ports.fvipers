@@ -77,4 +77,8 @@ void frame(model2a &m, const int *v)
 	if (on) tiles(m);   // (solo si el bloque 0x7f está libre o ya es nuestro: m2portrait::draw)
 }
 
+// Pantalla ancha: las capas de tiles del fondo siguen a los lados (repitiendo su mapa) solo en combate (modo 9 en
+// 0x500030): en la selección, que también tiene una ventana 3D a todo lo ancho, se repetían sus retratos
+bool wide_2d(model2a &m) { return m.peek8(0x500030) == 9; }
+
 } // namespace fvipers

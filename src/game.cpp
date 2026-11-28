@@ -7,6 +7,7 @@ namespace fvipers {
 extern const game::option OPTIONS[] __attribute__((weak));
 extern const int N_OPTIONS_EXT __attribute__((weak));
 void frame(model2a &m, const int *v) __attribute__((weak));
+bool wide_2d(model2a &m) __attribute__((weak));
 }
 
 namespace {
@@ -68,6 +69,7 @@ info make()
 	// FREE PLAY es el 26 en 0x24 (0x27bc: cmpobne 26); GAME ASSIGNMENT 0x3340-0x335c
 	g.settings = arcade_settings::backup_vf2; g.free_play_coin = 26; g.assign_end = 0x5d;
 	if (&fvipers::N_OPTIONS_EXT) { g.options = fvipers::OPTIONS; g.n_options = fvipers::N_OPTIONS_EXT; g.frame = fvipers::frame; }
+	if (fvipers::wide_2d) g.wide_2d = fvipers::wide_2d;   // (pantalla ancha: el fondo de tiles a los lados solo en combate)
 	return g;
 }
 }
