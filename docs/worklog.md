@@ -1,0 +1,22 @@
+# Worklog (Fighting Vipers)
+
+## 2026-11-28
+
+- `src/game.cpp`: MAME's `ROM_START( fvipers )` (Rev. D: program `epr-18604d..18607d`, data
+  `epr-18608d..18611d` with their `ROM_COPY`s; `copro_data` `mpr-18622/18623`, the same as Sonic's).
+  Boots on the engine first time; random games play.
+- Boot record: PRCB 0x4880, IP 0xb0; code up to 0x7c328 (`m2dis -s b0 -c 7c328`).
+- Built on VF2's engine: the settings block in backup RAM even says "VIRTUA FIGHTER 2" (length 0x12);
+  GAME ASSIGNMENT 0x3340-0x335c (CRC at 0x3302, as VF2). FREE PLAY is coin setting 26 (0x27bc:
+  `cmpobne 26`).
+- Player blocks at 0x500804/0x500808 (0x510c00, 0x512c00), the fighter's id at +0x1b0 (+0x1b1 the
+  chosen one). Ids: 0 Jane, 1 Grace, 2 Honey, 3 Tokio, 4 Bahn, 5 Picky, 6 Raxel, 7 Sanman, 8 Mahler,
+  9 B.M., 10 Sonic (a hidden model, with its select logo but no HUD name), 11 a fighter in white (no
+  name). Game mode at 0x500030: 5 the select, 7 the fight's introduction, 9 the fight.
+- Extras > Secret character (Mahler, B.M., Sonic) in the place of a chosen fighter: the id swapped
+  while the select shows that fighter and in mode 7 (`src/extras.cpp`; in mode 7 only it's too late:
+  the name and some parts are loaded already). Checked: select portrait, name and fight for all
+  three.
+- Recompiler map: static analysis + 7 coverage runs: 1778 functions; natively identical to the
+  interpreter over 12,000 frames of a game. The game binary: 57 fps, the round clock and free play
+  right, fights fill 16:9 (the select's sides repeat bits of the grid: to look at).
