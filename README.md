@@ -52,8 +52,8 @@ m2/tools/linux/build.sh --release   # build/release/FightingVipers-<v>-linux-x86
 - Gamepads and keyboard, remappable (Punch, Kick, Guard and their combinations).
 - Widescreen (16:9, 16:10, 21:9 or the window's shape): the 3D is widened, the HUD stays 4:3.
 - Free play by default (Menu > Arcade), and the arcade's own test mode.
-- Extras: play as the arcade's hidden fighters, Mahler and B.M., or the Sonic model hidden in its
-  program.
+- Extras: the arcade's hidden fighters, Mahler and B.M., and the Sonic model hidden in its program,
+  get their own places at the player select, after Picky.
 
 ## License
 

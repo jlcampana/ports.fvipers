@@ -20,3 +20,12 @@
 - Recompiler map: static analysis + 7 coverage runs: 1778 functions; natively identical to the
   interpreter over 12,000 frames of a game. The game binary: 57 fps, the round clock and free play
   right, fights fill 16:9 (the select's sides repeat bits of the grid: to look at).
+- The user asked for the secret characters as places of their own (after the last fighter, a "?"
+  portrait). Extras > Secret characters (on by default): the grid table (data ROM 0x64252a4, last
+  index at 0x64252ae) moved to 0x020f5300 with Mahler, B.M. and Sonic after Picky (29 + 11
+  instructions pointed there), the row's step from 7 to 5 tile columns (9 "mulo 7"; the 7 x 9
+  portraits overlap two columns), the three ids' graphics (0x642557c normal, 0x642553c highlighted)
+  to graphic 0x3f0 (record at 0x020f5400: FV's records have a mode word after the base, 1 = 16-bit
+  entries), a "?" drawn by m2portrait in char block 0x7f. The game's own data has a profile for
+  Sonic ("SONIC & TAILS"). With free play the select runs in mode 3, not 5. Checked in m2run and the
+  game; with the option off the game is unchanged (4,000 frames identical).
